@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>젠더리빌 파티버전</title>
+
+<style>
+    body {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        margin-top: 100px;
+        transition: background-color 1s;
+        background-color: #fff5f8;
+        overflow: hidden;
+    }
+
+    h1 {
+        font-size: 40px;
+    }
+
+    #result {
+        font-size: 60px;
+        margin-top: 40px;
+        font-weight: bold;
+    }
+
+    button {
+        padding: 20px 40px;
+        font-size: 20px;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        background-color: #ff9ecb;
+        color: white;
+    }
+
+    button:hover {
+        background-color: #ff6fb5;
+    }
+
+    .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        top: -10px;
+        animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(100vh) rotate(720deg);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🎈 젠더리빌 🎈</h1>
+<button onclick="reveal()">두구두구 시작!</button>
+
+<div id="result"></div>
+
+<audio id="drum" src="https://www.soundjay.com/human/drum-roll-1.mp3"></audio>
+<audio id="ta-da" src="https://www.soundjay.com/human/applause-8.mp3"></audio>
+
+<script>
+
+function reveal() {
+
+    const resultDiv = document.getElementById("result");
+    const drum = document.getElementById("drum");
+    const tada = document.getElementById("ta-da");
+
+    const genders = [
+        { text: "👦 남자입니다!", color: "#8ecdfc" },
+        { text: "👧 여자입니다!", color: "#ff9ecb" }
+    ];
+
+    let count = 0;
+    drum.play();
+    resultDiv.innerHTML = "두구두구두구...";
+
+    const interval = setInterval(() => {
+        resultDiv.innerHTML = count % 2 === 0 ? "👦 ?" : "👧 ?";
+        count++;
+    }, 200);
+
+    setTimeout(() => {
+        clearInterval(interval);
+
+        // 🔥 여기서 랜덤 결정
+        const random = Math.floor(Math.random() * genders.length);
+        const final = genders[random];
+
+        resultDiv.innerHTML = final.text;
+        document.body.style.backgroundColor = final.color;
+
+        drum.pause();
+        drum.currentTime = 0;
+        tada.play();
+
+        createConfetti(final.color);
+
+    }, 3000);
+}
+
+function createConfetti(color) {
+    for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor = color;
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3000);
+    }
+}
+
+</script>
+
+</body>
+</html>
